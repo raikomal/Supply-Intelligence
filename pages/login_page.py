@@ -5,19 +5,32 @@ from selenium.webdriver.support import expected_conditions as EC
 
 class LoginPage:
 
-    USERNAME = (By.ID, "username")
-    PASSWORD = (By.ID, "password")
-    LOGIN_BTN = (By.XPATH, "//button[contains(text(),'Login')]")
+    USERNAME = (By.XPATH, "//input[@type='text' or @type='email']")
+    PASSWORD = (By.XPATH, "//input[@type='password']")
+    LOGIN_BTN = (By.XPATH, "//button[normalize-space()='LOGIN']")
 
     def __init__(self, driver):
         self.driver = driver
-        self.wait = WebDriverWait(driver, 20)
+        self.wait = WebDriverWait(driver, 30)
 
     def login(self, username="user@gmail.com", password="12345"):
-        """
-        Default creds picked from Tower Track memory
-        Override if needed in future
-        """
-        self.wait.until(EC.visibility_of_element_located(self.USERNAME)).send_keys(username)
-        self.wait.until(EC.visibility_of_element_located(self.PASSWORD)).send_keys(password)
-        self.wait.until(EC.element_to_be_clickable(self.LOGIN_BTN)).click()
+
+        # Username
+        username_el = self.wait.until(
+            EC.presence_of_element_located(self.USERNAME)
+        )
+        username_el.clear()
+        username_el.send_keys(username)
+
+        # Password
+        password_el = self.wait.until(
+            EC.presence_of_element_located(self.PASSWORD)
+        )
+        password_el.clear()
+        password_el.send_keys(password)
+
+        # Login button (React-safe click)
+        login_btn = self.wait.until(
+            EC.visibility_of_element_located(self.LOGIN_BTN)
+        )
+        self.driver.execute_script("arguments[0].click();", login_btn)
