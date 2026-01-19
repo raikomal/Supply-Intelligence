@@ -1,60 +1,42 @@
 from selenium.webdriver.common.by import By
 from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
-from selenium.webdriver.common.action_chains import ActionChains
 import time
-
 
 class SliderPage:
 
-    DEMAND_BTN = (By.XPATH, "//button[normalize-space()='Demand Insights']")
-    CAPACITY_BTN = (By.XPATH, "//button[normalize-space()='Capacity Insights']")
-    SUPPLY_BTN = (By.XPATH, "//button[normalize-space()='Supply Insights']")
+    SUPPLY_INSIGHTS_BTN = (
+        By.XPATH,
+        "//button[normalize-space()='Supply Insights']"
+    )
 
     SUPPLY_INTELLIGENCE_CARD = (
-        By.XPATH, "//img[@alt='Supply Intelligence']"
+        By.XPATH,
+        "//img[@alt='Supply Intelligence']/ancestor::div[contains(@class,'cursor-pointer')]"
     )
 
     def __init__(self, driver):
         self.driver = driver
-        self.wait = WebDriverWait(driver, 30)
+        self.wait = WebDriverWait(driver, 20)
 
-    def _click_slider_button(self, locator):
-        btn = self.wait.until(
-            EC.element_to_be_clickable(locator)
+    def open_supply_intelligence(self):
+        # STEP 1 — Click Supply Insights
+        insights = self.wait.until(
+            EC.element_to_be_clickable(self.SUPPLY_INSIGHTS_BTN)
         )
-        self.driver.execute_script("arguments[0].click();", btn)
-        time.sleep(1)  # React state settle
+        self.driver.execute_script("arguments[0].click();", insights)
+        print("✅ Clicked Supply Insights")
 
-    def navigate_to_supply_insights(self):
-        """
-        Demand → Capacity → Supply
-        """
-        self._click_slider_button(self.DEMAND_BTN)
-        self._click_slider_button(self.CAPACITY_BTN)
-        self._click_slider_button(self.SUPPLY_BTN)
+        # Small wait for cards to mount
+        time.sleep(2)
 
-        time.sleep(2)  # allow cards to render
-
-    def hover_supply_intelligence_card(self):
-        """
-        Hover Supply Intelligence card inside Supply Insights
-        """
-
-        # Ensure Supply Insights loaded
-        self.navigate_to_supply_insights()
-
+        # STEP 2 — Click Supply Intelligence card
         card = self.wait.until(
             EC.presence_of_element_located(self.SUPPLY_INTELLIGENCE_CARD)
         )
+        self.driver.execute_script("arguments[0].click();", card)
+        print("✅ Clicked Supply Intelligence card")
 
-        # Scroll into view
-        self.driver.execute_script(
-            "arguments[0].scrollIntoView({block:'center'});", card
-        )
-        time.sleep(1)
-
-        # Hover (VERY IMPORTANT for React cards)
-        ActionChains(self.driver).move_to_element(card).pause(1).perform()
-
-        print("✅ Hovered on Supply Intelligence card")
+        # STEP 3 — HARD STOP (NO MORE WAITS)
+        time.sleep(3)
+        print("✅ Supply Intelligence navigation attempt completed")

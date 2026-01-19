@@ -1,0 +1,3 @@
+Project,Application,Micro_Application,Title,Description,Steps,Expected_Result,Actual_Result,Status,Remark,Task_ID
+Tower Track,Supply Insights,Supply Intelligence,Login,Login,Login,Should work as expected,Worked as expected,PASS,,1
+Tower Track,Supply Insights,Supply Intelligence,Open Supply Intelligence Card,Open Supply Intelligence Card,Open Supply Intelligence Card,Should work as expected,Worked as expected,PASS,,2

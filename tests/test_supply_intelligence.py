@@ -1,13 +1,14 @@
 import pytest
 from pages.login_page import LoginPage
 from pages.slider_page import SliderPage
+from pages.supply_intelligence_page import SupplyIntelligencePage
 
 
 @pytest.mark.e2e
-def test_supply_intelligence_flow(driver):
+def test_supply_intelligence_alerts_flow(driver):
 
-    # LOGIN
     LoginPage(driver).login()
 
-    # SLIDER FLOW + HOVER
-    SliderPage(driver).hover_supply_intelligence_card()
+    SliderPage(driver).open_supply_intelligence()
+
+    # STOP HERE — nothing else
